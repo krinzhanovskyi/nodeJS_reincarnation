@@ -7,11 +7,11 @@ Der Starter enthält die vorbereitete Express-API für **DevBoard**, **AssetHub*
 ```text
 .
 ├── backend/
+│   ├── openapi.yaml     # OpenAPI-3.1-Spezifikation (Quelle der Swagger UI)
 │   ├── package.json     # Abhängigkeiten und npm-Skripte
 │   └── server.js        # Express-API (alle Endpunkte)
 ├── docs/
-│   ├── API.md           # Ausführliche API-Dokumentation
-│   └── openapi.yaml     # OpenAPI-3.1-Spezifikation
+│   └── API.md           # Ausführliche API-Dokumentation
 └── README.md
 ```
 
@@ -27,6 +27,7 @@ Der Starter enthält die vorbereitete Express-API für **DevBoard**, **AssetHub*
 3. `npm install` (erzeugt `package-lock.json`; committe diese Datei).
 4. `npm run dev` (Neustart bei Codeänderungen) – oder `npm start` ohne Watch-Modus.
 5. Teste <http://localhost:3000/api/health> im Browser. Erwartet: `{"status":"ok"}`.
+6. Öffne <http://localhost:3000/api/docs> für die interaktive Swagger-Dokumentation.
 
 ### Konfiguration
 
@@ -37,7 +38,7 @@ Der Starter enthält die vorbereitete Express-API für **DevBoard**, **AssetHub*
 
 ## API-Vertrag
 
-> Die vollständige Referenz mit Validierungsregeln, Fehlercodes und Beispielen steht in [docs/API.md](docs/API.md). Die Datei [docs/openapi.yaml](docs/openapi.yaml) kannst du z. B. im [Swagger Editor](https://editor.swagger.io/) oder mit einer OpenAPI-Erweiterung in VS Code anzeigen.
+> Die vollständige Referenz mit Validierungsregeln, Fehlercodes und Beispielen steht in [docs/API.md](docs/API.md). Interaktiv testen kannst du alle Endpunkte in der Swagger UI unter `/api/docs`; sie wird aus [backend/openapi.yaml](backend/openapi.yaml) erzeugt. Änderst du die API, passe auch diese Datei an.
 
 ### Ressourcen
 
@@ -56,6 +57,8 @@ Alle Felder sind Pflichtfelder. `title`, `name` und `code` dürfen nicht leer se
 | Methode | Pfad | Request-Body | Erfolg | Fehler |
 |---|---|---|---|---|
 | `GET` | `/api/health` | – | `200` `{"status":"ok"}` | – |
+| `GET` | `/api/docs` | – | `200` Swagger UI | – |
+| `GET` | `/api/openapi.json` | – | `200` OpenAPI-Spezifikation | – |
 | `GET` | `/api/{resource}` | – | `200` Array | – |
 | `GET` | `/api/{resource}/{id}` | – | `200` Objekt | `404` |
 | `POST` | `/api/{resource}` | alle Felder ohne `id` | `201` Objekt | `400` |

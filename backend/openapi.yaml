@@ -6,9 +6,11 @@ info:
     Express-API für die Projekte DevBoard (Tickets), AssetHub (Assets) und CodeVault (Snippets).
     Alle Ressourcen unterstützen dieselben CRUD-Operationen. Daten werden als JSON-Dateien
     unter `DATA_DIR` gespeichert. Ausführliche Beschreibung: siehe `docs/API.md`.
+
+    Die interaktive Swagger-Dokumentation ist unter `/api/docs` erreichbar.
 servers:
-  - url: http://localhost:3000
-    description: Lokale Entwicklung
+  - url: /
+    description: Gleicher Host wie die Swagger-Dokumentation
 # Die API verwendet keine Authentifizierung.
 security: []
 tags:
@@ -267,6 +269,7 @@ components:
       format: uuid
       readOnly: true
       description: Vom Server generierte UUID v4
+      example: 3f6c2a1e-8b4d-4c2a-9f1e-2b7d5c9a0e11
     Text:
       type: string
       minLength: 1

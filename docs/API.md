@@ -1,6 +1,8 @@
 # API-Dokumentation
 
-Referenz für die Express-API in [`backend/server.js`](../backend/server.js). Eine maschinenlesbare Beschreibung (OpenAPI 3.1) findest du in [`openapi.yaml`](./openapi.yaml).
+Referenz für die Express-API in [`backend/server.js`](../backend/server.js). Eine maschinenlesbare Beschreibung (OpenAPI 3.1) findest du in [`backend/openapi.yaml`](../backend/openapi.yaml).
+
+Bei laufendem Server ist die interaktive Swagger-Dokumentation unter <http://localhost:3000/api/docs> erreichbar. Dort kannst du jeden Endpunkt mit „Try it out“ direkt ausprobieren.
 
 ## Inhalt
 
@@ -107,6 +109,8 @@ Jedes gespeicherte Objekt enthält zusätzlich das Feld `id` (String, UUID), das
 | Methode | Pfad | Beschreibung | Erfolg | Fehler |
 |---|---|---|---|---|
 | `GET` | `/api/health` | Health-Check | `200` | – |
+| `GET` | `/api/docs` | Swagger UI (HTML) | `200` | – |
+| `GET` | `/api/openapi.json` | OpenAPI-Spezifikation als JSON | `200` | – |
 | `GET` | `/api/{resource}` | Alle Einträge auflisten | `200` | – |
 | `GET` | `/api/{resource}/{id}` | Einzelnen Eintrag lesen | `200` | `404` |
 | `POST` | `/api/{resource}` | Eintrag erstellen | `201` | `400`, `413` |
@@ -124,6 +128,10 @@ Prüft, ob der Server läuft. Eignet sich auch als Docker-Healthcheck.
 ```json
 { "status": "ok" }
 ```
+
+### `GET /api/docs` und `GET /api/openapi.json`
+
+`/api/docs` liefert die Swagger UI, die aus [`backend/openapi.yaml`](../backend/openapi.yaml) erzeugt wird. `/api/openapi.json` liefert dieselbe Spezifikation als JSON, z. B. für Codegeneratoren oder Postman. Die Datei wird beim Serverstart eingelesen; nach Änderungen startest du den Server neu.
 
 ### `GET /api/{resource}`
 

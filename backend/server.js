@@ -2,6 +2,8 @@ import express from 'express';
 import { mkdirSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import swaggerUi from 'swagger-ui-express';
+import { parse } from 'yaml';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
@@ -64,6 +66,10 @@ function validate(resource, body) {
     }
     return result;
 }
+
+const openApiSpec = parse(readFileSync(new URL('./openapi.yaml', import.meta.url), 'utf8'));
+app.get('/api/openapi.json', (_req, res) => res.json(openApiSpec));
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 for (const resource of Object.keys(models)) {
