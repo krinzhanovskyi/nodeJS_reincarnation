@@ -1,0 +1,391 @@
+openapi: 3.1.0
+info:
+  title: Node.js API-Starter
+  version: 1.0.0
+  description: |
+    Express-API für die Projekte DevBoard (Tickets), AssetHub (Assets) und CodeVault (Snippets).
+    Alle Ressourcen unterstützen dieselben CRUD-Operationen. Daten werden als JSON-Dateien
+    unter `DATA_DIR` gespeichert. Ausführliche Beschreibung: siehe `docs/API.md`.
+servers:
+  - url: http://localhost:3000
+    description: Lokale Entwicklung
+# Die API verwendet keine Authentifizierung.
+security: []
+tags:
+  - name: Health
+    description: Verfügbarkeit des Servers
+  - name: Tickets
+    description: DevBoard
+  - name: Assets
+    description: AssetHub
+  - name: Snippets
+    description: CodeVault
+
+paths:
+  /api/health:
+    get:
+      tags: [Health]
+      summary: Health-Check
+      operationId: getHealth
+      responses:
+        '200':
+          description: Server läuft
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+
+  /api/tickets:
+    get:
+      tags: [Tickets]
+      summary: Alle Tickets auflisten
+      operationId: listTickets
+      responses:
+        '200':
+          description: Liste aller Tickets
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Ticket' }
+    post:
+      tags: [Tickets]
+      summary: Ticket erstellen
+      operationId: createTicket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TicketInput' }
+      responses:
+        '201':
+          description: Ticket erstellt
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Ticket' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
+  /api/tickets/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Tickets]
+      summary: Ticket lesen
+      operationId: getTicket
+      responses:
+        '200':
+          description: Das Ticket
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Ticket' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Tickets]
+      summary: Ticket vollständig ersetzen
+      operationId: replaceTicket
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TicketInput' }
+      responses:
+        '200':
+          description: Ticket aktualisiert
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Ticket' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
+    delete:
+      tags: [Tickets]
+      summary: Ticket löschen
+      operationId: deleteTicket
+      responses:
+        '204': { $ref: '#/components/responses/NoContent' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/assets:
+    get:
+      tags: [Assets]
+      summary: Alle Assets auflisten
+      operationId: listAssets
+      responses:
+        '200':
+          description: Liste aller Assets
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Asset' }
+    post:
+      tags: [Assets]
+      summary: Asset erstellen
+      operationId: createAsset
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AssetInput' }
+      responses:
+        '201':
+          description: Asset erstellt
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Asset' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
+  /api/assets/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Assets]
+      summary: Asset lesen
+      operationId: getAsset
+      responses:
+        '200':
+          description: Das Asset
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Asset' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Assets]
+      summary: Asset vollständig ersetzen
+      operationId: replaceAsset
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AssetInput' }
+      responses:
+        '200':
+          description: Asset aktualisiert
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Asset' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
+    delete:
+      tags: [Assets]
+      summary: Asset löschen
+      operationId: deleteAsset
+      responses:
+        '204': { $ref: '#/components/responses/NoContent' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/snippets:
+    get:
+      tags: [Snippets]
+      summary: Alle Snippets auflisten
+      operationId: listSnippets
+      responses:
+        '200':
+          description: Liste aller Snippets
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Snippet' }
+    post:
+      tags: [Snippets]
+      summary: Snippet erstellen
+      operationId: createSnippet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SnippetInput' }
+      responses:
+        '201':
+          description: Snippet erstellt
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Snippet' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
+  /api/snippets/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Snippets]
+      summary: Snippet lesen
+      operationId: getSnippet
+      responses:
+        '200':
+          description: Das Snippet
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Snippet' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [Snippets]
+      summary: Snippet vollständig ersetzen
+      operationId: replaceSnippet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SnippetInput' }
+      responses:
+        '200':
+          description: Snippet aktualisiert
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Snippet' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '413': { $ref: '#/components/responses/PayloadTooLarge' }
+    delete:
+      tags: [Snippets]
+      summary: Snippet löschen
+      operationId: deleteSnippet
+      responses:
+        '204': { $ref: '#/components/responses/NoContent' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      description: Vom Server generierte UUID
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    Id:
+      type: string
+      format: uuid
+      readOnly: true
+      description: Vom Server generierte UUID v4
+    Text:
+      type: string
+      minLength: 1
+      maxLength: 200
+      pattern: '\S'
+      description: Nicht leer (nach Trim), max. 200 Zeichen
+    OptionalText:
+      type: string
+      maxLength: 1000
+      description: Darf leer sein, max. 1000 Zeichen (Feld muss dennoch gesendet werden)
+
+    TicketInput:
+      type: object
+      required: [title, description, priority, status]
+      properties:
+        title: { $ref: '#/components/schemas/Text' }
+        description: { $ref: '#/components/schemas/OptionalText' }
+        priority:
+          type: string
+          enum: [low, medium, high]
+        status:
+          type: string
+          enum: [todo, doing, done]
+      example:
+        title: Navigation erstellen
+        description: Menü entwerfen
+        priority: medium
+        status: todo
+    Ticket:
+      allOf:
+        - type: object
+          required: [id]
+          properties:
+            id: { $ref: '#/components/schemas/Id' }
+        - $ref: '#/components/schemas/TicketInput'
+
+    AssetInput:
+      type: object
+      required: [name, description, type, status]
+      properties:
+        name: { $ref: '#/components/schemas/Text' }
+        description: { $ref: '#/components/schemas/OptionalText' }
+        type:
+          type: string
+          enum: [laptop, monitor, other]
+        status:
+          type: string
+          enum: [available, loaned]
+      example:
+        name: Notebook 01
+        description: Testgerät
+        type: laptop
+        status: available
+    Asset:
+      allOf:
+        - type: object
+          required: [id]
+          properties:
+            id: { $ref: '#/components/schemas/Id' }
+        - $ref: '#/components/schemas/AssetInput'
+
+    SnippetInput:
+      type: object
+      required: [title, language, code, favorite]
+      properties:
+        title: { $ref: '#/components/schemas/Text' }
+        language:
+          type: string
+          enum: [javascript, html, css, other]
+        code:
+          type: string
+          minLength: 1
+          maxLength: 10000
+          pattern: '\S'
+          description: Nicht leer (nach Trim), max. 10 000 Zeichen
+        favorite:
+          type: boolean
+      example:
+        title: Hello world
+        language: javascript
+        code: console.log("Hello world");
+        favorite: false
+    Snippet:
+      allOf:
+        - type: object
+          required: [id]
+          properties:
+            id: { $ref: '#/components/schemas/Id' }
+        - $ref: '#/components/schemas/SnippetInput'
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+  responses:
+    NoContent:
+      description: Erfolgreich gelöscht, kein Body
+    BadRequest:
+      description: Ungültige Daten (`Invalid data`) oder kein gültiges JSON (`Invalid request body`)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          examples:
+            invalidData:
+              value: { error: Invalid data }
+            invalidBody:
+              value: { error: Invalid request body }
+    NotFound:
+      description: Keine Ressource mit dieser ID
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { error: Not found }
+    PayloadTooLarge:
+      description: Request-Body grösser als 64 KB
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { error: Invalid request body }
