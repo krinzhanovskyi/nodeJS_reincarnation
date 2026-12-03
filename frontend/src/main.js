@@ -29,7 +29,7 @@ async function loadAssets() {
     row.insertCell().textContent = asset.name;
     row.insertCell().textContent = asset.description;
     row.insertCell().textContent = asset.type;
-    row.insertCell().textContent = asset.status;
+    row.insertCell().textContent = statusLabels[asset.status];
   }
   console.log(assets);
 }
