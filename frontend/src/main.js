@@ -8,6 +8,18 @@ document.querySelector("#app").innerHTML = `
   <button type="button" id="toggle-search">Suchen</button>
   <button type="button" id="toggle-form">Gerät hinzufügen</button>
 </div>
+<div id="asset-search" hidden>
+  <label for="search-name">Nach Name suchen</label>
+  <input id="search-name" type="search">
+  <select id="asset-search" name="search">
+    <option value="">Alle Gerätetypen</option>
+    <option value="Laptop">Laptop</option>
+    <option value="Smartphone">Smartphone</option>
+    <option value="Tablet">Tablet</option>
+    <option value="Monitor">Monitor</option>
+    <option value="Sonstiges">Sonstiges</option>
+  </select>
+</div>
 <p id="asset-message" role="status"></p>
 <table>
   <thead>
@@ -47,6 +59,13 @@ const assetForm = document.querySelector("#asset-form");
 
 formButton.addEventListener("click", () => {
   assetForm.hidden = !assetForm.hidden;
+});
+
+const suchButton = document.querySelector("#toggle-search");
+const suchFeld = document.querySelector("#asset-search");
+
+suchButton.addEventListener("click", () => {
+  suchFeld.hidden = !suchFeld.hidden;
 });
 
 async function loadAssets() {
