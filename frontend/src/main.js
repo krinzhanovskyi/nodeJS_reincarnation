@@ -25,6 +25,10 @@ async function loadAssets() {
   }
 
   const assets = await response.json();
+  if (assets.length === 0) {
+    message.textContent = "Keine Geräte vorhanden.";
+    return;
+  }
   message.textContent = "";
   const tableBody = document.querySelector("#asset-rows");
 
