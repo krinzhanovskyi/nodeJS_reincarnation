@@ -1,7 +1,9 @@
 import "./style.css";
 
 document.querySelector("#app").innerHTML = `
+<div class="webSiteN">
 <h1>AssetHub</h1> 
+</div>
 <div class="asset-toolbar">
   <button type="button" id="toggle-search">Suchen</button>
   <button type="button" id="toggle-form">Gerät hinzufügen</button>
