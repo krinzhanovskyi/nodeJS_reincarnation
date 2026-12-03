@@ -33,8 +33,8 @@ document.querySelector("#app").innerHTML = `
   <tbody id="asset-rows"></tbody>
 </table>
 <div class="formA">
-<button type="button">Speichern</button>
 <form id="asset-form" hidden>
+  <button type="button">Speichern</button>
   <h2>Neues Gerät</h2>
   <label for="asset-name">Name</label>
   <input id="asset-name" name="name" required maxlength="200">

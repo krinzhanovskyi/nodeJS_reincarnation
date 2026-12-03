@@ -314,3 +314,7 @@ code {
   gap: 8px;
   align-items: center;
 }
+
+#asset-form[hidden] {
+  display: none;
+}
