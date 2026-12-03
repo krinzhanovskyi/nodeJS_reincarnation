@@ -19,7 +19,32 @@ document.querySelector("#app").innerHTML = `
     </tr>
   </thead>
   <tbody id="asset-rows"></tbody>
-</table>`;
+</table>
+<div class="formA">
+<form id="asset-form" hidden>
+  <h2>Neues Gerät</h2>
+  <label for="asset-name">Name</label>
+  <input id="asset-name" name="name" required maxlength="200">
+  <label for="asset-description">Description</label>
+  <input id="asset-description" name="description" maxlength="1000">
+  <label for="asset-type">Gerätetyp</label>
+    <select id="asset-type" name="type">
+      <option value="laptop">Laptop</option>
+      <option value="monitor">Monitor</option>
+      <option value="other">Sonstiges</option>
+    </select>
+  <label for="asset-status">Status</label>
+  <input id="asset-status" name="status" maxlength="1000">
+  <button type="button">Speichern</button> 
+</form>
+</div>`;
+
+const formButton = document.querySelector("#toggle-form");
+const assetForm = document.querySelector("#asset-form");
+
+formButton.addEventListener("click", () => {
+  assetForm.hidden = !assetForm.hidden;
+});
 
 async function loadAssets() {
   const message = document.querySelector("#asset-message");
