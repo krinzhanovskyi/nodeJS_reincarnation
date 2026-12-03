@@ -21,12 +21,13 @@ document.querySelector("#app").innerHTML = `
   <tbody id="asset-rows"></tbody>
 </table>
 <div class="formA">
+<button type="button">Speichern</button>
 <form id="asset-form" hidden>
   <h2>Neues Gerät</h2>
   <label for="asset-name">Name</label>
   <input id="asset-name" name="name" required maxlength="200">
   <label for="asset-description">Description</label>
-  <input id="asset-description" name="description" maxlength="1000">
+  <input id="asset-description" name="description" required maxlength="200">
   <label for="asset-type">Gerätetyp</label>
     <select id="asset-type" name="type">
       <option value="laptop">Laptop</option>
@@ -34,8 +35,10 @@ document.querySelector("#app").innerHTML = `
       <option value="other">Sonstiges</option>
     </select>
   <label for="asset-status">Status</label>
-  <input id="asset-status" name="status" maxlength="1000">
-  <button type="button">Speichern</button> 
+    <select id="asset-status" name="status">
+      <option value="avaible">Verfügbar</option>
+      <option value="loanen">Ausgeliehen</option>
+    </select>
 </form>
 </div>`;
 
