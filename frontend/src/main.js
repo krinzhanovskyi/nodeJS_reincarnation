@@ -2,6 +2,10 @@ import "./style.css";
 
 document.querySelector("#app").innerHTML = `
 <h1>AssetHub</h1> 
+<div class="asset-toolbar">
+  <button type="button" id="toggle-search">Suchen</button>
+  <button type="button" id="toggle-form">Gerät hinzufügen</button>
+</div>
 <p id="asset-message" role="status"></p>
 <table>
   <thead>
