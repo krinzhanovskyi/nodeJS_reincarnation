@@ -1,5 +1,5 @@
 import "./style.css";
-import { createAsset, deleteAsset } from "./api.js";
+import { createAsset, deleteAsset, updateAsset } from "./api.js";
 
 document.querySelector("#app").innerHTML = `
 <div class="webSiteN">
@@ -129,6 +129,10 @@ async function loadAssets() {
         message.textContent = "Geraet kann nicht geloescht werden";
       }
     });
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+    deleteButton.parentElement.appendChild(editButton);
   }
   console.log(assets);
 }

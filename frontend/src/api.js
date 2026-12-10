@@ -23,3 +23,19 @@ export async function deleteAsset(id) {
     throw new Error(`HTTP ${response.status}`);
   }
 }
+
+export async function updateAsset(id, payload) {
+  const response = await fetch(`/api/assets/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${responce.status}`);
+  }
+
+  return await response.json();
+}
