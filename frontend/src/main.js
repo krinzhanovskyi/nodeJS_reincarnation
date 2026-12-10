@@ -39,10 +39,12 @@ document.querySelector("#app").innerHTML = `
   <label for="asset-name">Name</label>
   <input id="asset-name" name="name" required maxlength="200">
   <label for="asset-description">Beschreibung</label>
-    <textarea id="asset-description" name="description" maxlength="1000"></textarea>
-  <label for="filter-type">Gerätetyp</label>
-    <select id="filter-type">
-      <option value="">Bitte auswählen</option>      
+    <textarea id="asset-description"
+          name="description"
+          maxlength="1000"></textarea>
+  <label for="asset-type">Gerätetyp</label>
+    <select id="asset-type" name="type" required>
+      <option value="">Bitte auswählen</option>
       <option value="laptop">Laptop</option>
       <option value="monitor">Monitor</option>
       <option value="other">Sonstiges</option>
@@ -77,7 +79,7 @@ assetForm.addEventListener("submit", async (event) => {
   const payload = Object.fromEntries(formData);
 
   payload.name = payload.name.trim();
-
+  console.log(payload);
   if (payload.name === "") {
     alert("Bitte einen Gerätenamen eingeben.");
     return;
