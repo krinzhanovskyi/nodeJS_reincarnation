@@ -10,8 +10,8 @@ document.querySelector("#app").innerHTML = `
   <button type="button" id="toggle-form">Gerät hinzufügen</button>
 </div>
 <div id="asset-search" hidden>
-  <label for="filter-type">Nach Name suchen</label>
-  <input id="search-name" type="search">
+  <label for="search-name">Nach Name suchen</label>
+    <input id="search-name" type="search">
   <select id="filter-type" name="search">
     <option value="">Alle Gerätetypen</option>
     <option value="laptop">Laptop</option>
@@ -40,8 +40,9 @@ document.querySelector("#app").innerHTML = `
   <input id="asset-name" name="name" required maxlength="200">
   <label for="asset-description">Beschreibung</label>
     <textarea id="asset-description" name="description" maxlength="1000"></textarea>
-  <label for="asset-type">Gerätetyp</label>
-    <select id="asset-type" name="type">
+  <label for="filter-type">Gerätetyp</label>
+    <select id="filter-type">
+      <option value="">Bitte auswählen</option>      
       <option value="laptop">Laptop</option>
       <option value="monitor">Monitor</option>
       <option value="other">Sonstiges</option>
