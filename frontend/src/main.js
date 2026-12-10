@@ -38,8 +38,8 @@ document.querySelector("#app").innerHTML = `
   <h2>Neues Gerät</h2>
   <label for="asset-name">Name</label>
   <input id="asset-name" name="name" required maxlength="200">
-  <label for="asset-description">Description</label>
-  <input id="asset-description" name="description" required maxlength="200">
+  <label for="asset-description">Beschreibung</label>
+    <textarea id="asset-description" name="description" maxlength="1000"></textarea>
   <label for="asset-type">Gerätetyp</label>
     <select id="asset-type" name="type">
       <option value="laptop">Laptop</option>
@@ -75,18 +75,33 @@ assetForm.addEventListener("submit", async (event) => {
   const formData = new FormData(assetForm);
   const payload = Object.fromEntries(formData);
 
-  if (editingID == null) {
-    await createAsset(payload);
-  } else {
-    await updateAsset(editingID, payload);
+  payload.name = payload.name.trim();
+
+  if (payload.name === "") {
+    alert("Bitte einen Gerätenamen eingeben.");
+    return;
+  }
+
+  try {
+    if (editingID === null) {
+      await createAsset(payload);
+    } else {
+      await updateAsset(editingID, payload);
+    }
+  } catch (error) {
+    console.error(error);
+
+    document.querySelector("#asset-message").textContent =
+      "Gerät konnte nicht gespeichert werden.";
+
+    return;
   }
 
   editingID = null;
   assetForm.reset();
   assetForm.hidden = true;
-  await loadAssets();
 
-  console.log(payload);
+  await loadAssets();
 });
 
 const suchButton = document.querySelector("#toggle-search");
