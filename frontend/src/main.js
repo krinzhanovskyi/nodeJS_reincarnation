@@ -48,8 +48,8 @@ document.querySelector("#app").innerHTML = `
     </select>
   <label for="asset-status">Status</label>
     <select id="asset-status" name="status">
-      <option value="avaible">Verfügbar</option>
-      <option value="loanen">Ausgeliehen</option>
+      <option value="available">Verfügbar</option>
+      <option value="loaned">Ausgeliehen</option>
     </select>
 </form>
 </div>`;
