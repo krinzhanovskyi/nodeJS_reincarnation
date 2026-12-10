@@ -58,8 +58,16 @@ document.querySelector("#app").innerHTML = `
 
 const formButton = document.querySelector("#toggle-form");
 const assetForm = document.querySelector("#asset-form");
+let editingID = null;
 
 formButton.addEventListener("click", () => {
+  if (editingID !== null) {
+    editingID = null;
+    assetForm.reset();
+    assetForm.hidden = false;
+    return;
+  }
+
   assetForm.hidden = !assetForm.hidden;
 });
 
@@ -69,13 +77,17 @@ assetForm.addEventListener("submit", async (event) => {
   const formData = new FormData(assetForm);
   const payload = Object.fromEntries(formData);
 
-  const newAsset = await createAsset(payload);
+  if (editingID == null) {
+    await createAsset(payload);
+  } else {
+    await updateAsset(editingID, payload);
+  }
 
+  editingID = null;
   assetForm.reset();
   assetForm.hidden = true;
   await loadAssets();
 
-  console.log(newAsset);
   console.log(payload);
 });
 
@@ -133,6 +145,16 @@ async function loadAssets() {
     const editButton = document.createElement("button");
     editButton.textContent = "Edit";
     deleteButton.parentElement.appendChild(editButton);
+
+    editButton.addEventListener("click", async () => {
+      editingID = asset.id;
+      assetForm.hidden = false;
+
+      assetForm.elements.name.value = asset.name;
+      assetForm.elements.description.value = asset.description;
+      assetForm.elements.type.value = asset.type;
+      assetForm.elements.status.value = asset.status;
+    });
   }
   console.log(assets);
 }
