@@ -1,4 +1,5 @@
 import "./style.css";
+import { createAsset } from "./api.js";
 
 document.querySelector("#app").innerHTML = `
 <div class="webSiteN">
@@ -61,12 +62,19 @@ formButton.addEventListener("click", () => {
   assetForm.hidden = !assetForm.hidden;
 });
 
-assetForm.addEventListener("submit", (event) => {
+assetForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const formData = new FormData(assetForm);
   const payload = Object.fromEntries(formData);
 
+  const newAsset = await createAsset(payload);
+
+  assetForm.reset();
+  assetForm.hidden = true;
+  await loadAssets();
+
+  console.log(newAsset);
   console.log(payload);
 });
 
@@ -93,6 +101,8 @@ async function loadAssets() {
   }
   message.textContent = "";
   const tableBody = document.querySelector("#asset-rows");
+
+  tableBody.replaceChildren();
 
   for (const asset of assets) {
     const row = tableBody.insertRow();
