@@ -1,5 +1,5 @@
 import "./style.css";
-import { createAsset, deleteAsset, updateAsset } from "./api.js";
+import { createAsset, deleteAsset, updateAsset, getAssets } from "./api.js";
 
 document.querySelector("#app").innerHTML = `
 <div class="webSiteN">
@@ -136,13 +136,7 @@ async function loadAssets() {
   const message = document.querySelector("#asset-message");
   message.textContent = "Geräte werden geladen …";
 
-  const response = await fetch("/api/assets");
-
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status}`);
-  }
-
-  assets = await response.json();
+  assets = await getAssets();
   filterAssets();
 }
 

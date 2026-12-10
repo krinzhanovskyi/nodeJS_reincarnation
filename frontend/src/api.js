@@ -34,7 +34,17 @@ export async function updateAsset(id, payload) {
   });
 
   if (!response.ok) {
-    throw new Error(`HTTP ${responce.status}`);
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  return await response.json();
+}
+
+export async function getAssets() {
+  const response = await fetch("/api/assets");
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
   }
 
   return await response.json();
