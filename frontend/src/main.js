@@ -34,7 +34,7 @@ document.querySelector("#app").innerHTML = `
 </table>
 <div class="formA">
 <form id="asset-form" hidden>
-  <button type="button">Speichern</button>
+  <button type="submit">Speichern</button>
   <h2>Neues Gerät</h2>
   <label for="asset-name">Name</label>
   <input id="asset-name" name="name" required maxlength="200">
