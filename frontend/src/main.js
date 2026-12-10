@@ -1,5 +1,5 @@
 import "./style.css";
-import { createAsset } from "./api.js";
+import { createAsset, deleteAsset } from "./api.js";
 
 document.querySelector("#app").innerHTML = `
 <div class="webSiteN">
@@ -29,6 +29,7 @@ document.querySelector("#app").innerHTML = `
       <th>Beschreibung</th>
       <th>Gerätetyp</th>
       <th>Verfügbarkeit</th>
+      <th>Aktionen</th>
     </tr>
   </thead>
   <tbody id="asset-rows"></tbody>
@@ -94,15 +95,15 @@ async function loadAssets() {
     throw new Error(`HTTP ${response.status}`);
   }
 
+  const tableBody = document.querySelector("#asset-rows");
+  tableBody.replaceChildren();
+
   const assets = await response.json();
   if (assets.length === 0) {
     message.textContent = "Keine Geräte vorhanden.";
     return;
   }
   message.textContent = "";
-  const tableBody = document.querySelector("#asset-rows");
-
-  tableBody.replaceChildren();
 
   for (const asset of assets) {
     const row = tableBody.insertRow();
@@ -110,11 +111,29 @@ async function loadAssets() {
     row.insertCell().textContent = asset.description;
     row.insertCell().textContent = asset.type;
     row.insertCell().textContent = statusLabels[asset.status];
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Loeschen";
+    row.insertCell().appendChild(deleteButton);
+
+    deleteButton.addEventListener("click", async () => {
+      if (!confirm("Geraet wirklich loeschen?")) {
+        return;
+      }
+
+      try {
+        await deleteAsset(asset.id);
+        await loadAssets();
+      } catch (error) {
+        console.error(error);
+        message.textContent = "Geraet kann nicht geloescht werden";
+      }
+    });
   }
   console.log(assets);
 }
 const statusLabels = {
-  available: "Verfügbar",
+  available: "Verfuegbar",
   loaned: "Ausgeliehen",
 };
 loadAssets().catch((error) => {

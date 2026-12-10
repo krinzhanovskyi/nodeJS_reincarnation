@@ -13,3 +13,13 @@ export async function createAsset(payload) {
 
   return await response.json();
 }
+
+export async function deleteAsset(id) {
+  const response = await fetch(`/api/assets/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+}
