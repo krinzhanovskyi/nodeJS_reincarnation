@@ -61,6 +61,15 @@ formButton.addEventListener("click", () => {
   assetForm.hidden = !assetForm.hidden;
 });
 
+assetForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const formData = new FormData(assetForm);
+  const payload = Object.fromEntries(formData);
+
+  console.log(payload);
+});
+
 const suchButton = document.querySelector("#toggle-search");
 const suchFeld = document.querySelector("#asset-search");
 
