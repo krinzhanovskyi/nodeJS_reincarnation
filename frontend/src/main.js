@@ -10,15 +10,13 @@ document.querySelector("#app").innerHTML = `
   <button type="button" id="toggle-form">Gerät hinzufügen</button>
 </div>
 <div id="asset-search" hidden>
-  <label for="search-name">Nach Name suchen</label>
+  <label for="filter-type">Nach Name suchen</label>
   <input id="search-name" type="search">
-  <select id="asset-search" name="search">
+  <select id="filter-type" name="search">
     <option value="">Alle Gerätetypen</option>
-    <option value="Laptop">Laptop</option>
-    <option value="Smartphone">Smartphone</option>
-    <option value="Tablet">Tablet</option>
-    <option value="Monitor">Monitor</option>
-    <option value="Sonstiges">Sonstiges</option>
+    <option value="laptop">Laptop</option>
+    <option value="monitor">Monitor</option>
+    <option value="other">Sonstiges</option>
   </select>
 </div>
 <p id="asset-message" role="status"></p>
@@ -93,31 +91,63 @@ assetForm.addEventListener("submit", async (event) => {
 
 const suchButton = document.querySelector("#toggle-search");
 const suchFeld = document.querySelector("#asset-search");
+const searchInput = document.querySelector("#search-name");
+const filterType = document.querySelector("#filter-type");
 
 suchButton.addEventListener("click", () => {
   suchFeld.hidden = !suchFeld.hidden;
 });
 
+let assets = [];
+
+function filterAssets() {
+  const search = searchInput.value.toLowerCase();
+  const type = filterType.value;
+
+  const filtered = assets.filter((asset) => {
+    return (
+      asset.name.toLowerCase().includes(search) &&
+      (type === "" || asset.type === type)
+    );
+  });
+
+  renderAssets(filtered);
+}
+
+searchInput.addEventListener("input", filterAssets);
+filterType.addEventListener("change", filterAssets);
+
 async function loadAssets() {
   const message = document.querySelector("#asset-message");
   message.textContent = "Geräte werden geladen …";
+
   const response = await fetch("/api/assets");
 
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
   }
 
+  assets = await response.json();
+  filterAssets();
+}
+
+function renderAssets(filtered) {
+  const message = document.querySelector("#asset-message");
   const tableBody = document.querySelector("#asset-rows");
+
   tableBody.replaceChildren();
 
-  const assets = await response.json();
-  if (assets.length === 0) {
-    message.textContent = "Keine Geräte vorhanden.";
+  if (filtered.length === 0) {
+    message.textContent =
+      assets.length === 0
+        ? "Keine Geräte vorhanden."
+        : "Keine passenden Geräte gefunden.";
     return;
   }
+
   message.textContent = "";
 
-  for (const asset of assets) {
+  for (const asset of filtered) {
     const row = tableBody.insertRow();
     row.insertCell().textContent = asset.name;
     row.insertCell().textContent = asset.description;
