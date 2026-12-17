@@ -58,13 +58,13 @@ Vite proxies `/api` to the backend, so the frontend does not need an absolute AP
 
 ## API at a Glance
 
-| Method | Path | Purpose |
-|---|---|---|
-| `GET` | `/api/health` | Health check |
-| `GET/POST` | `/api/{tickets,assets,snippets}` | List or create records |
+| Method           | Path                                  | Purpose                           |
+| ---------------- | ------------------------------------- | --------------------------------- |
+| `GET`            | `/api/health`                         | Health check                      |
+| `GET/POST`       | `/api/{tickets,assets,snippets}`      | List or create records            |
 | `GET/PUT/DELETE` | `/api/{tickets,assets,snippets}/{id}` | Read, replace, or delete a record |
-| `GET` | `/api/docs` | Interactive API documentation |
-| `GET` | `/api/openapi.json` | Machine-readable specification |
+| `GET`            | `/api/docs`                           | Interactive API documentation     |
+| `GET`            | `/api/openapi.json`                   | Machine-readable specification    |
 
 Each resource has distinct fields and allowed values. The complete contract is documented in [docs/API.md](docs/API.md) and [backend/openapi.yaml](backend/openapi.yaml).
 

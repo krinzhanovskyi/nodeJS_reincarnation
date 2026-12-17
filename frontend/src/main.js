@@ -104,7 +104,14 @@ assetForm.addEventListener("submit", async (event) => {
   assetForm.reset();
   assetForm.hidden = true;
 
-  await loadAssets();
+  try {
+    await loadAssets();
+  } catch (error) {
+    console.error(error);
+
+    document.querySelector("#asset-message").textContent =
+      "Gerät wurde gespeichert, aber die Liste konnte nicht aktualisiert werden.";
+  }
 });
 
 const suchButton = document.querySelector("#toggle-search");
