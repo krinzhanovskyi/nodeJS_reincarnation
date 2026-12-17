@@ -91,13 +91,12 @@ Node.js-API-Starter/
     ├── package.json
     ├── index.html
     ├── public/
-    │   ├── favicon.svg
-    │   └── icons.svg
+    │   └── favicon.svg
+    │
     └── src/
         ├── main.js
         ├── api.js
         ├── style.css
-        ├── counter.js
         └── assets/
 ```
 
