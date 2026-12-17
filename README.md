@@ -1,20 +1,39 @@
-# AssetHub
+# Node.js API Starter
 
-AssetHub is a full-stack device inventory website for creating, editing, searching, filtering, and deleting asset records.
+A compact full-stack learning foundation: one Express server provides CRUD resources for tickets, assets, and snippets, while a vanilla JavaScript frontend implements AssetHub. Records are stored in JSON files, with Swagger as the interactive API entry point.
+
+## Features
+
+- Unified CRUD for three resources: tickets, assets, and snippets.
+- Field, enum, length, and Boolean validation.
+- UUID-based records, seed data on first access, and atomic JSON writes through temporary files.
+- Swagger UI, OpenAPI 3.1, a health endpoint, and consistent error responses.
+- AssetHub frontend: name search, type filtering, creation, editing, and deletion.
+- Vite proxy support for local development and Nginx proxying for containerized deployment.
 
 ## Stack
 
-- Frontend: HTML, CSS, vanilla JavaScript, Vite
-- Backend: Node.js 22, Express 5
-- Storage: local JSON files
-- API docs: Swagger UI and OpenAPI 3.1
-- Deployment: Docker for the backend
+`Node.js 22` · `Express 5` · `Vanilla JavaScript` · `Vite 8` · `JSON files` · `Swagger/OpenAPI 3.1` · `Docker Compose`
 
-## Run locally
+## Quick Start
 
-Requirements: Node.js 22.12+ and npm.
+### Docker Compose
 
-API:
+Run from the project root:
+
+```bash
+docker compose up --build
+```
+
+The frontend is available at `http://127.0.0.1:8080`; Nginx proxies `/api` to the backend under the same origin.
+
+Backend data is persisted in the named `app-data` volume. Use `docker compose down` to stop the containers; add `--volumes` to remove the volume and its data.
+
+### Local Development
+
+Node.js 22.12+ and npm are required.
+
+Start the backend:
 
 ```bash
 cd backend
@@ -22,7 +41,7 @@ npm install
 npm run dev
 ```
 
-Frontend in a second terminal:
+Start the frontend in a second terminal:
 
 ```bash
 cd frontend
@@ -30,60 +49,65 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`.
-
-## Main URLs
-
-- App: `http://localhost:5173`
-- Assets API: `http://localhost:3000/api/assets`
-- Health check: `http://localhost:3000/api/health`
+- Application: `http://localhost:5173`
+- API: `http://localhost:3000`
 - Swagger UI: `http://localhost:3000/api/docs`
 - OpenAPI JSON: `http://localhost:3000/api/openapi.json`
 
-## Project structure
+Vite proxies `/api` to the backend, so the frontend does not need an absolute API address.
+
+## API at a Glance
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Health check |
+| `GET/POST` | `/api/{tickets,assets,snippets}` | List or create records |
+| `GET/PUT/DELETE` | `/api/{tickets,assets,snippets}/{id}` | Read, replace, or delete a record |
+| `GET` | `/api/docs` | Interactive API documentation |
+| `GET` | `/api/openapi.json` | Machine-readable specification |
+
+Each resource has distinct fields and allowed values. The complete contract is documented in [docs/API.md](docs/API.md) and [backend/openapi.yaml](backend/openapi.yaml).
+
+## Project Structure
 
 ```text
-frontend/src/main.js  - UI and asset interactions
-frontend/src/api.js   - REST API client
-backend/server.js     - API routes and validation
-backend/openapi.yaml  - API specification
-backend/data/         - JSON data
-docs/API.md           - detailed API documentation
+Node.js-API-Starter/
+├── README.md
+├── compose.yaml
+├── backend/
+│   ├── Dockerfile
+│   ├── server.js
+│   ├── openapi.yaml
+│   ├── package.json
+│   └── data/
+│       ├── assets.json
+│       └── snippets.json
+├── docs/
+│   └── API.md
+└── frontend/
+    ├── Dockerfile
+    ├── nginx.conf
+    ├── vite.config.js
+    ├── package.json
+    ├── index.html
+    ├── public/
+    │   ├── favicon.svg
+    │   └── icons.svg
+    └── src/
+        ├── main.js
+        ├── api.js
+        ├── style.css
+        ├── counter.js
+        └── assets/
 ```
 
-## Asset model
-
-```json
-{
-  "id": "UUID",
-  "name": "Notebook 01",
-  "description": "Test device",
-  "type": "laptop",
-  "status": "available"
-}
-```
-
-Asset types: `laptop`, `monitor`, `other`  
-Asset statuses: `available`, `loaned`
-
-## Build and Docker
+## Build and Boundaries
 
 ```bash
 cd frontend
 npm run build
 ```
 
-The production frontend is generated in `frontend/dist/`.
+The frontend bundle is written to `frontend/dist/`. The API and frontend have separate Dockerfiles.
 
-```bash
-cd backend
-docker build -t assethub-api .
-docker run --rm -p 3000:3000 -e DATA_DIR=/app/data assethub-api
-```
-
-## Verification and limitations
-
-- Verified: frontend build passes; `/api/health` is reachable; asset API returns data.
-- No automated test suite or lint script is configured.
-- Persistence uses local JSON files, with no authentication or database.
-- The API has no CORS policy and no concurrent-write locking.
+The current implementation has no authentication, database, CORS policy, or concurrent-write locking. JSON storage is intended for local learning or simple single-process deployment. Automated tests and lint scripts are not configured.
